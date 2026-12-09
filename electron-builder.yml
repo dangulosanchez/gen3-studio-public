@@ -1,0 +1,40 @@
+appId: org.gen3studio.desktop
+productName: Gen III Studio
+directories:
+  buildResources: build
+icon: resources/icon.png
+files:
+  - package.json
+  - THIRD_PARTY_NOTICES.md
+  - resources/icon.png
+  - out/main/**/*.js
+  - out/preload/**/*.js
+  - out/renderer/index.html
+  - out/renderer/assets/*.{js,css}
+win:
+  icon: build/icon.ico
+  executableName: gen3-studio
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+mac:
+  icon: build/icon.icns
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  notarize: false
+dmg:
+  artifactName: ${name}-${version}.${ext}
+linux:
+  target:
+    - AppImage
+    - snap
+    - deb
+  maintainer: Gen III Studio
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false

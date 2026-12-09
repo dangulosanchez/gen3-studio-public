@@ -1,0 +1,273 @@
+.battle-bg-workspace {
+  --battle-bg-bg: #090d13;
+  --battle-bg-panel: #101722;
+  --battle-bg-line: rgba(173, 199, 218, 0.14);
+  --battle-bg-text: #eef5f5;
+  --battle-bg-muted: #8fa1ad;
+  --battle-bg-accent: #53dfb9;
+  height: 100%;
+  min-height: 0;
+  padding: 28px 30px 60px;
+  color: var(--battle-bg-text);
+  background: linear-gradient(155deg, #0b1119 0%, var(--battle-bg-bg) 46%, #080b10 100%);
+  overflow: auto;
+}
+
+.battle-bg-breadcrumb {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--battle-bg-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.battle-bg-empty-state,
+.battle-bg-load-state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 480px;
+  color: var(--battle-bg-muted);
+}
+
+.battle-bg-load-error {
+  max-width: 620px;
+  padding: 16px;
+  color: #ffabb2;
+  border: 1px solid rgba(238, 90, 105, 0.22);
+  border-radius: 9px;
+  background: rgba(238, 90, 105, 0.07);
+}
+
+.battle-bg-issues {
+  max-width: 720px;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  color: var(--battle-bg-muted);
+  border: 1px solid rgba(242, 190, 109, 0.28);
+  border-radius: 9px;
+  background: rgba(242, 190, 109, 0.06);
+  font-size: 13px;
+}
+
+.battle-bg-issues summary {
+  cursor: pointer;
+  color: #f2be6d;
+}
+
+.battle-bg-issues ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.battle-bg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+  max-width: 1760px;
+}
+
+.battle-bg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--battle-bg-line);
+  border-radius: 10px;
+  background: var(--battle-bg-panel);
+}
+
+.battle-bg-card.is-selected {
+  border-color: rgba(83, 223, 185, 0.62);
+  box-shadow:
+    0 0 0 1px rgba(83, 223, 185, 0.12),
+    0 16px 38px rgba(0, 0, 0, 0.24);
+}
+
+.battle-bg-card button,
+.battle-bg-project-editor button,
+.battle-bg-import-button {
+  padding: 7px 11px;
+  border: 1px solid rgba(83, 223, 185, 0.3);
+  border-radius: 7px;
+  color: var(--battle-bg-text);
+  background: rgba(83, 223, 185, 0.1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.battle-bg-card button {
+  margin-top: 7px;
+}
+
+.battle-bg-project-editor {
+  max-width: 1180px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid rgba(83, 223, 185, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(20, 32, 43, 0.98), rgba(11, 17, 25, 0.98));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+}
+
+.battle-bg-project-editor > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.battle-bg-project-editor h2,
+.battle-bg-project-editor h3,
+.battle-bg-project-editor p {
+  margin: 0;
+}
+
+.battle-bg-project-editor h2 {
+  font-size: 22px;
+}
+
+.battle-bg-project-editor header p {
+  margin-top: 5px;
+  color: var(--battle-bg-muted);
+  font-size: 13px;
+}
+
+.battle-bg-project-badge {
+  padding: 6px 9px;
+  border: 1px solid rgba(83, 223, 185, 0.3);
+  border-radius: 999px;
+  color: var(--battle-bg-accent);
+  background: rgba(83, 223, 185, 0.08);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.battle-bg-project-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(300px, 1fr) minmax(280px, 1fr);
+  gap: 18px;
+}
+
+.battle-bg-sheet-stage,
+.battle-bg-palette-editor,
+.battle-bg-source-files {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--battle-bg-line);
+  border-radius: 10px;
+  background: rgba(5, 9, 14, 0.48);
+}
+
+.battle-bg-sheet-stage canvas {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #000;
+  image-rendering: pixelated;
+}
+
+.battle-bg-sheet-stage strong,
+.battle-bg-source-files span,
+.battle-bg-source-files p {
+  color: var(--battle-bg-muted);
+  font-size: 11px;
+}
+
+.battle-bg-import-button input {
+  display: none;
+}
+
+.battle-bg-source-files > div {
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+  border-left: 2px solid rgba(83, 223, 185, 0.55);
+  background: rgba(83, 223, 185, 0.04);
+}
+
+.battle-bg-source-files code {
+  overflow-wrap: anywhere;
+  color: var(--battle-bg-accent);
+  font-size: 11px;
+}
+
+.battle-bg-source-files em {
+  color: #f2be6d;
+  font-size: 11px;
+}
+
+.battle-bg-shared-check {
+  display: flex;
+  gap: 7px;
+  color: #f2be6d;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.battle-bg-editor-error {
+  color: #ffabb2 !important;
+}
+
+@media (max-width: 1180px) {
+  .battle-bg-project-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .battle-bg-source-files {
+    grid-column: 1 / -1;
+  }
+}
+
+.battle-bg-canvas {
+  width: 100%;
+  max-width: 256px;
+  height: auto;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  background: #000;
+}
+
+.battle-bg-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+}
+
+.battle-bg-label {
+  font-weight: 700;
+}
+
+.battle-bg-symbol {
+  color: var(--battle-bg-muted);
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.battle-bg-moves {
+  color: var(--battle-bg-accent);
+  font-size: 12px;
+}
+
+.battle-bg-moves--generic {
+  color: var(--battle-bg-muted);
+  font-style: italic;
+}
+
+.battle-bg-size {
+  color: var(--battle-bg-muted);
+  font-size: 11px;
+}

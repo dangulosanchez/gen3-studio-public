@@ -1,0 +1,455 @@
+/* The species picker: a trigger that reads like the value, and a modal browser. */
+
+.species-picker__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.32rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+  font-size: 0.62rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.species-picker__trigger:hover:not(:disabled),
+.species-picker__trigger:focus-visible {
+  border-color: #54c98b;
+  outline: 2px solid rgba(84, 201, 139, 0.14);
+}
+
+.species-picker__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.species-picker__trigger > i {
+  margin-left: auto;
+  color: var(--muted);
+  font-style: normal;
+}
+
+.species-picker__trigger-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.species-picker__trigger-name small,
+.species-row__name small,
+.species-detail h3 small {
+  margin-left: 0.3rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.species-picker__trigger-types {
+  display: flex;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.species-type {
+  display: inline-block;
+  padding: 0.08rem 0.36rem;
+  border-radius: 3px;
+  color: #fff;
+  background: var(--type);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---- the dialog ---------------------------------------------------------- */
+
+.species-picker {
+  /* base.css zeroes every margin, and a modal dialog centres by margin: auto. */
+  margin: auto;
+  width: min(56rem, 94vw);
+  height: min(40rem, 88vh);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #3d8f6a;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.species-picker::backdrop {
+  background: rgba(5, 8, 12, 0.62);
+}
+
+.species-picker__body {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  height: 100%;
+  font-size: 0.64rem;
+}
+
+.species-picker__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.species-picker__toolbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--canvas);
+  font: inherit;
+  font-size: 0.7rem;
+  outline: none;
+}
+
+.species-picker__toolbar input:focus {
+  border-color: #54c98b;
+}
+
+.species-picker__sort {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+}
+
+.species-picker__sort select {
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--canvas);
+  font: inherit;
+}
+
+.species-picker__none {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.species-picker__none:hover {
+  color: var(--ink);
+}
+
+.species-picker__close {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.species-picker__close:hover {
+  color: var(--ink);
+  background: var(--panel-raised);
+}
+
+.species-picker__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  padding: 0.55rem 0.7rem 0.3rem;
+}
+
+.species-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--type) 60%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--type) 12%, transparent);
+  font: inherit;
+  font-size: 0.58rem;
+  cursor: pointer;
+}
+
+.species-chip small {
+  color: var(--muted);
+  font-size: 0.5rem;
+}
+
+.species-chip:hover {
+  background: color-mix(in srgb, var(--type) 30%, transparent);
+}
+
+.species-chip[aria-pressed='true'] {
+  border-color: var(--type);
+  color: #fff;
+  background: var(--type);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.species-chip[aria-pressed='true'] small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.species-chip.is-empty {
+  opacity: 0.35;
+}
+
+.species-picker__stages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.species-picker__segmented {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.species-picker__segmented button {
+  padding: 0.28rem 0.6rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.58rem;
+  cursor: pointer;
+}
+
+.species-picker__segmented button:last-child {
+  border-right: 0;
+}
+
+.species-picker__segmented button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--green-soft);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+
+.species-picker__count {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.species-picker__count button {
+  padding: 0;
+  border: 0;
+  color: var(--green);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.species-picker__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.5rem;
+  min-height: 0;
+}
+
+.species-picker__list {
+  overflow-y: auto;
+  padding: 0.25rem;
+}
+
+.species-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 7.5rem 2.6rem 2rem;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  height: 44px;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.species-row.is-active {
+  background: var(--green-soft);
+}
+
+.species-row[aria-selected='true'] {
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.species-row__name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.species-row__types {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.species-row__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1.3rem;
+}
+
+.species-row__bars i {
+  flex: 1;
+  min-height: 1px;
+  border-radius: 1px 1px 0 0;
+  background: #5c8fb0;
+}
+
+.species-row__bars i:nth-child(1) {
+  background: #69d09b;
+}
+.species-row__bars i:nth-child(2) {
+  background: #e3b45a;
+}
+.species-row__bars i:nth-child(3) {
+  background: #e08a4c;
+}
+.species-row__bars i:nth-child(4) {
+  background: #6fa8e8;
+}
+.species-row__bars i:nth-child(5) {
+  background: #8f7ee6;
+}
+.species-row__bars i:nth-child(6) {
+  background: #e86f9a;
+}
+
+.species-row__bst {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.species-image {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.species-image--large {
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 0.3rem;
+}
+
+.species-picker__more {
+  margin: 0;
+  padding: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---- detail pane --------------------------------------------------------- */
+
+.species-detail {
+  overflow-y: auto;
+  padding: 0.8rem;
+  border-left: 1px solid var(--line);
+  background: var(--panel-raised);
+}
+
+.species-detail h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.85rem;
+}
+
+.species-detail code {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.52rem;
+  user-select: text;
+}
+
+.species-detail__types {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.species-detail__stage {
+  margin: 0.45rem 0;
+  color: var(--muted);
+}
+
+.species-detail__stats {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.25rem 0.4rem;
+  margin: 0;
+}
+
+.species-detail__stats dt {
+  color: var(--muted);
+}
+
+.species-detail__stats dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.species-detail__stats dd i {
+  height: 0.45rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+  background: var(--green);
+}
+
+.species-detail__stats dd span {
+  font-variant-numeric: tabular-nums;
+}
+
+.species-detail__total {
+  font-weight: 700;
+}
+
+.species-detail__abilities {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .species-picker__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .species-detail {
+    display: none;
+  }
+}

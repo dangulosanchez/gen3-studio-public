@@ -1,0 +1,110 @@
+.project-region-art-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.project-region-art-heading h2,
+.project-region-art-heading p {
+  margin: 0;
+}
+
+.project-region-art-heading > label {
+  display: grid;
+  min-width: 210px;
+  gap: 5px;
+  color: #8292a8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-region-art-heading select {
+  width: 100%;
+  text-transform: none;
+}
+
+.project-region-art-compositor {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.35fr) minmax(280px, 0.65fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.project-region-art-stage,
+.project-region-art-tiles {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #303846;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, rgb(79 209 165 / 8%), transparent 46%), #111720;
+}
+
+.project-region-art-stage > header,
+.project-region-art-tiles > header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-region-art-stage > header > div,
+.project-region-art-tiles > header > div {
+  display: grid;
+  gap: 3px;
+}
+
+.project-region-art-stage > header span,
+.project-region-art-tiles > header span {
+  color: #78e8c1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-region-art-stage header small,
+.project-region-art-tiles header small,
+.project-region-art-tiles p {
+  color: #8292a8;
+  font-size: 0.75rem;
+}
+
+.project-region-art-stage canvas,
+.project-region-art-tiles canvas {
+  width: 100%;
+  border: 1px solid #354052;
+  border-radius: 8px;
+  background: #0a0e14;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+.project-region-art-stage canvas:hover,
+.project-region-art-tiles canvas:hover {
+  border-color: #58dcb1;
+  box-shadow: 0 0 0 2px rgb(88 220 177 / 10%);
+}
+
+.project-region-art-tiles canvas {
+  aspect-ratio: 128 / 120;
+}
+
+.project-region-art-tiles p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .project-region-art-compositor {
+    grid-template-columns: 1fr;
+  }
+
+  .project-region-art-tiles canvas {
+    max-width: 520px;
+  }
+}

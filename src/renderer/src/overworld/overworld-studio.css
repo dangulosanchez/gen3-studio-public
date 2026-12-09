@@ -1,0 +1,429 @@
+/* Overworld Studio, one job per tab.
+   The rules under `.overworld-*` in main.css still style the pieces; these
+   arrange them: a picture-grid cast, a sticky character bar, the walk and the
+   poses, then tabs. Scoped under `.overworld-studio` so they win without
+   rewriting the older rules other harnesses read. */
+
+/* The cast: a grid of faces, the name under each. */
+.overworld-studio .overworld-layout {
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+}
+
+.overworld-studio .overworld-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+  grid-auto-rows: min-content;
+  gap: 0.2rem;
+  align-content: start;
+}
+
+.overworld-studio .overworld-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.15rem;
+  min-height: 0;
+  padding: 0.3rem 0.15rem 0.2rem;
+  text-align: center;
+}
+
+.overworld-studio .overworld-card strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.56rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overworld-studio .overworld-card--selected strong {
+  color: var(--ink);
+}
+
+.overworld-catalog-foot {
+  flex: none;
+  padding: 0.45rem 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.overworld-catalog-foot .overworld-issues {
+  margin-top: 0.3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* The character bar stays at the top while the tabs scroll under it. */
+.overworld-studio .overworld-workbench {
+  padding: 0 1rem 1rem;
+}
+
+.overworld-studio .overworld-character-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 -1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.overworld-studio .overworld-character-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.overworld-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.overworld-save-state {
+  margin: 0 0.25rem;
+}
+
+.overworld-more {
+  position: relative;
+}
+
+.overworld-more > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.overworld-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.overworld-more-menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 15rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-raised, var(--panel));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.overworld-more-menu .button {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+/* The New character sheet: its own pop-over now, wider than More's list. */
+.overworld-new-character {
+  width: 18rem;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+}
+
+.overworld-new-character > label:not(.map-toggle) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.overworld-new-character .button--primary {
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.overworld-new-character input[type='text'],
+.overworld-new-character input:not([type]) {
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+/* Warnings that gate Save sit right under it. */
+.overworld-studio .overworld-publish-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+}
+
+/* The walk beside the nine poses, one row. */
+.overworld-studio .overworld-preview-panel {
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.overworld-studio .overworld-live-preview {
+  min-height: 0;
+  gap: 0.45rem;
+  padding: 0.6rem 0.4rem;
+}
+
+.overworld-studio .overworld-pose-board {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.overworld-studio .overworld-poses {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.3rem;
+  width: 100%;
+  margin: 0;
+}
+
+.overworld-studio .overworld-pose span {
+  font-size: 0.55rem;
+  text-align: center;
+}
+
+.overworld-tabs {
+  position: sticky;
+  top: 3.6rem;
+  z-index: 2;
+  margin: 0.7rem 0 0.6rem;
+  background: var(--canvas);
+}
+
+/* Build: three part slots, then the people to take a part from. */
+.overworld-studio .overworld-creator-panel {
+  padding: 0.75rem;
+}
+
+.overworld-part-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.overworld-part-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--canvas);
+  text-align: left;
+  cursor: pointer;
+}
+
+.overworld-part-slot:hover {
+  border-color: #3d8f6a;
+}
+
+.overworld-part-slot--selected {
+  border-color: #54c98b;
+  background: var(--green-soft);
+}
+
+.overworld-part-slot span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.overworld-part-slot strong {
+  font-size: 0.78rem;
+}
+
+.overworld-part-slot small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overworld-studio .overworld-wardrobe-tools {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.65rem 0 0.5rem;
+}
+
+.overworld-studio .overworld-wardrobe-tools input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+.overworld-studio .overworld-wardrobe-shelf {
+  grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr));
+  gap: 0.3rem;
+  max-height: 22rem;
+}
+
+.overworld-studio .overworld-wardrobe-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.3rem 0.15rem 0.25rem;
+  text-align: center;
+}
+
+.overworld-studio .overworld-wardrobe-card strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overworld-studio .overworld-wardrobe-card--selected strong {
+  color: var(--ink);
+}
+
+.overworld-studio .overworld-wardrobe-inspector {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.overworld-studio .overworld-wardrobe-inspector > summary {
+  color: var(--muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+/* Paint: a big canvas and the pen beside it. */
+.overworld-paint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  align-items: start;
+  gap: 0.7rem;
+}
+
+.overworld-paint-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 0.72rem;
+}
+
+.overworld-studio .overworld-pixel-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem;
+}
+
+.overworld-studio .overworld-pixel-panel .overworld-section-title {
+  align-self: stretch;
+  background: transparent;
+}
+
+.overworld-studio .overworld-pixel-panel > .pixel-grid {
+  margin: 0 auto;
+}
+
+.overworld-paint-colours {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.2rem;
+}
+
+.overworld-paint-colour {
+  aspect-ratio: 1;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--canvas);
+  cursor: pointer;
+}
+
+.overworld-paint-colour i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.overworld-paint-colour--selected {
+  border-color: #54c98b;
+  outline: 2px solid rgba(84, 201, 139, 0.45);
+}
+
+/* Layers: the stack, the canvas, the tools. */
+.overworld-studio .overworld-part-lab {
+  grid-template-columns: 13rem minmax(0, 1fr) 15rem;
+  align-items: start;
+  margin-top: 0;
+}
+
+.overworld-studio .overworld-part-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Colours: the palette and what each colour is for, side by side. */
+.overworld-studio .overworld-palette-panel {
+  padding: 0.75rem;
+}
+
+.overworld-colours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.8rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.overworld-studio .overworld-context-panel {
+  padding: 0.75rem;
+}
+
+@media (max-width: 78rem) {
+  .overworld-studio .overworld-part-lab {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .overworld-studio .overworld-part-lab > .overworld-part-workbench {
+    grid-column: 1 / -1;
+  }
+
+  .overworld-colours,
+  .overworld-paint {
+    grid-template-columns: 1fr;
+  }
+
+  .overworld-studio .overworld-preview-panel {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+.overworld-studio .overworld-context-layout {
+  align-items: start;
+}

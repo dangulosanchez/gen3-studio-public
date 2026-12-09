@@ -1,0 +1,67 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "include": [
+    "src/renderer/src/env.d.ts",
+    "src/renderer/src/**/*",
+    "src/renderer/src/**/*.tsx",
+    "src/preload/*.d.ts",
+    "packages/contracts/**/*",
+    "packages/editor-catalog/**/*",
+    "packages/editor-core/**/*",
+    "packages/rom-audio/**/*",
+    "packages/rom-core/**/*",
+    "packages/rom-maps/**/*",
+    "packages/gba-graphics/**/*",
+    "packages/rom-profiles/**/*",
+    "packages/rom-scripts/**/*",
+    "packages/rom-text/**/*",
+    "packages/rom-title/**/*"
+  ],
+  "exclude": ["packages/**/*.test.ts", "packages/**/*.fixture.ts"],
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@gen3/expansion": [
+        "packages/expansion/src/index.ts"
+      ],
+      "@gen3/contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@gen3/editor-catalog": [
+        "packages/editor-catalog/src/index.ts"
+      ],
+      "@gen3/editor-core": [
+        "packages/editor-core/src/index.ts"
+      ],
+      "@gen3/gba-graphics/*": [
+        "packages/gba-graphics/src/*"
+      ],
+      "@gen3/rom-audio": [
+        "packages/rom-audio/src/index.ts"
+      ],
+      "@gen3/rom-core": [
+        "packages/rom-core/src/index.ts"
+      ],
+      "@gen3/rom-maps": [
+        "packages/rom-maps/src/index.ts"
+      ],
+      "@gen3/rom-profiles": [
+        "packages/rom-profiles/src/index.ts"
+      ],
+      "@gen3/rom-scripts": [
+        "packages/rom-scripts/src/index.ts"
+      ],
+      "@gen3/rom-text": [
+        "packages/rom-text/src/index.ts"
+      ],
+      "@gen3/rom-title": [
+        "packages/rom-title/src/index.ts"
+      ],
+      "@renderer/*": [
+        "src/renderer/src/*"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+export { EMERALD_US_TITLE_SCREEN_PROFILE } from './emerald-us'
+export { TITLE_SCREEN_PROFILE_REGISTRY } from './profiles'
+export {
+  DuplicateTitleScreenProfileError,
+  TITLE_SCREEN_ASSET_IDS,
+  TITLE_SCREEN_PALETTE_IDS,
+  TITLE_SCREEN_TILEMAP_IDS,
+  TitleScreenProfileRegistry,
+  type TitleScreenAssetDefinition,
+  type TitleScreenAssetId,
+  type TitleScreenBpp,
+  type TitleScreenCompression,
+  type TitleScreenPaletteDefinition,
+  type TitleScreenPaletteId,
+  type TitleScreenPart,
+  type TitleScreenProfileDefinition,
+  type TitleScreenRoot,
+  type TitleScreenTilemapDefinition,
+  type TitleScreenTilemapId
+} from './profile'
+export {
+  type TitleScreen,
+  type TitleScreenIssue,
+  type TitleScreenPalette,
+  type TitleScreenReadResult,
+  type TitleScreenSourceMetadata,
+  type TitleScreenTilemap,
+  type TitleScreenVisualAsset
+} from './model'
+export { readTitleScreen, type TitleScreenReadOptions } from './read'
+export {
+  affineTilemapEntryAt,
+  applyTitleScreenEdits,
+  blocksTitleScreenWrite,
+  decodeTextTilemapEntry,
+  diffTitleScreenDraft,
+  draftFromTitleScreen,
+  encodeTextTilemapEntry,
+  firstTitleScreenDifference,
+  textTilemapEntryAt,
+  titleTilePixels,
+  validateTitleScreenDraft,
+  withAffineTilemapEntry,
+  withTextTilemapEntry,
+  withTitleAssetReplacement,
+  withTitlePaletteColor,
+  withTitlePaletteReplacement,
+  withTitleTilemapReplacement,
+  withTitleTilePixel,
+  withTitleTilePixels,
+  TitleScreenDraftError,
+  type TitleScreenDiagnostic,
+  type TitleScreenDiagnosticSeverity,
+  type TitleScreenDifference,
+  type TitleScreenDiffEntry,
+  type TitleScreenDiffIssue,
+  type TitleScreenDiffSource,
+  type TitleScreenDraft,
+  type TitleScreenDraftDiff,
+  type TitleScreenDraftLocation,
+  type TitleScreenEdit,
+  type TitleScreenPreparedWrite,
+  type TitleTextTilemapEntry
+} from './draft'
+export {
+  composeTitleScreen,
+  DEFAULT_TITLE_SCREEN_PREVIEW_FRAME,
+  legendaryMarkingColorAt,
+  TITLE_SCREEN_FINAL_PHASE_FRAME,
+  TITLE_SCREEN_HEIGHT,
+  TITLE_SCREEN_WIDTH,
+  titleScreenBackdropColorAt,
+  titleScreenCloudWaveOffsetAt,
+  titleScreenTimelineStateAt,
+  type ComposeTitleScreenOptions,
+  type TitleScreenFrame,
+  type TitleScreenLayerVisibility,
+  type TitleScreenShineState,
+  type TitleScreenTimelineState
+} from './compositor'

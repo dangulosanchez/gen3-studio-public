@@ -1,0 +1,35 @@
+node_modules/
+dist/
+out/
+.DS_Store
+.eslintcache
+*.log
+*.tsbuildinfo
+__pycache__/
+
+# Local game inputs, outputs, and editor data
+*.gba
+*.gb
+*.gbc
+*.sav
+*.srm
+*.sa[0-9]*
+*.ss[0-9]*
+*.state*
+*.ips
+*.bps
+*.ups
+*.gen3studio.json
+files/
+songs/
+fixtures/local/
+.qa/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.key

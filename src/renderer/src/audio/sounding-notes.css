@@ -1,0 +1,57 @@
+.song-timeline .timeline-note.is-sounding {
+  stroke: #e6fff6;
+  stroke-width: 2px;
+  filter: brightness(1.4);
+}
+.song-timeline .timeline-note.is-releasing {
+  stroke: #8ec6b7;
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 2;
+}
+.song-timeline [data-piano-key].is-sounding rect {
+  fill: #49cda9;
+}
+.song-timeline [data-piano-key].is-releasing rect {
+  stroke: #49cda9;
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+.song-timeline [data-helper-pitch].is-sounding {
+  background: #49cda9;
+  color: #102b24;
+}
+.song-timeline [data-helper-pitch].is-releasing {
+  outline: 2px dotted #49cda9;
+  outline-offset: -3px;
+}
+.named-drum-pads {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  scroll-margin-top: 64px;
+}
+.named-drum-pad-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.named-drum-pad-grid button {
+  display: grid;
+  gap: 4px;
+  min-height: 72px;
+  font-size: 12px;
+  text-align: left;
+  padding: 8px;
+}
+.named-drum-pad-grid .is-held {
+  border-color: #49cda9;
+}
+.named-drum-pad-grid small {
+  opacity: 0.7;
+}
+
+@media (max-width: 1000px) {
+  .named-drum-pad-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,147 @@
+/* Engine Config's own layout: the header cards and their rows. Everything
+   else — .card, .crud-header, .crud-breadcrumb, .button, .error-card,
+   .entity-empty-state, .crud-command-note, .entity-editor-footer,
+   .changeset-preview and its children — is reused as-is from main.css, the
+   same instinct that keeps Heal Locations and the CRUD workspace's own
+   Reset / Review Changes / Apply footer looking like one app instead of a
+   gallery of panels.
+
+   `height: 100%` plus `overflow-y: auto` here is not decoration: the shell's
+   `.editor-area--contained` sets `overflow-y: hidden` and delegates
+   scrolling to whichever panel is mounted, so a panel that grows to its own
+   content instead of taking the area's height gets silently truncated with
+   no way to reach the rest of it. This panel is one long document — search,
+   then every header in a row — so it scrolls as a page, the same shape
+   `.symbol-budget` uses rather than the list-beside-detail shape `.shops`
+   and `.learn` use. */
+.engine-config {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 14px 16px;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.engine-config__search {
+  width: 100%;
+  max-width: 60ch;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.engine-config__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.engine-config__card {
+  padding: 10px 14px;
+}
+
+.engine-config__card > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.engine-config__card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.engine-config__card-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.engine-config__rows {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.engine-config__row {
+  display: grid;
+  grid-template-columns: minmax(160px, 320px) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.engine-config__row:last-child {
+  border-bottom: 0;
+}
+
+.engine-config__row-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.engine-config__row-name code {
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+/* A row with a pending, unapplied edit — a quiet left rule rather than a full
+   background tint, so a long list of changed toggles still reads as a list
+   of rows and not a list of highlights. */
+.engine-config__row--dirty {
+  border-left: 2px solid var(--green);
+  padding-left: 6px;
+}
+
+.engine-config__row-changed {
+  color: var(--green);
+  font-size: 8px;
+  line-height: 1;
+}
+
+.engine-config__row-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.engine-config__row-control select,
+.engine-config__row-control input[type='text'] {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  min-width: 10ch;
+}
+
+.engine-config__row-control--source {
+  cursor: help;
+  color: var(--muted);
+}
+
+.engine-config__row-control--source code {
+  font-size: 0.8rem;
+}
+
+.engine-config__row-comment {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+.engine-config__footer {
+  position: sticky;
+  bottom: 0;
+}

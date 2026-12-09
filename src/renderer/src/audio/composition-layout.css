@@ -1,0 +1,780 @@
+/* The music studio, laid out by job.
+
+   1  control bar   the song: transport, tempo and metre, the draft
+   2  parts         every part, which one is active, how each sounds
+   3  tool bar      how new notes are made, and the view
+   4  edit bar      what is selected, and what to do with it
+   5  score         the roll and its lanes, taking all the height left
+   6  panel         detail a tab at a time; hidden, the score has its height
+
+   Rows above the score keep their height whatever they show: anything that
+   grew there when a note was clicked moved the score, and the note, out from
+   under the pointer. The same layout serves the editor inside a page and the
+   full-window studio; only its size differs. */
+
+.song-timeline {
+  /* One text size. Buttons and labels with no size of their own inherited
+     the page's 16px beside 11px neighbours. */
+  font-size: 12px;
+}
+.song-timeline.song-timeline--ready {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  height: clamp(560px, 82vh, 980px);
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #293443;
+  border-radius: 10px;
+  background: #10161d;
+}
+.song-timeline.song-timeline--ready.song-timeline--studio {
+  /* main.css places the studio over the window; only its inside changes. */
+  height: auto;
+}
+.timeline-open-score {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---- 1 · Control bar ---- */
+.timeline-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #293443;
+  background: #0c1117;
+}
+.timeline-control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.timeline-control-group--end {
+  margin-left: auto;
+}
+.song-timeline .timeline-position-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.song-timeline .timeline-control-bar input[type='range'] {
+  width: 72px;
+}
+.song-timeline .timeline-control-bar .timeline-tempo-readout {
+  padding: 0;
+  border-left: 0;
+}
+/* Part rows: the name and what it sounds, its buttons, and a level under
+   both. */
+.song-timeline .timeline-part > .timeline-part-buttons {
+  grid-row: 1;
+  grid-column: 2;
+}
+.song-timeline .timeline-part > .timeline-meter {
+  grid-row: 2;
+}
+
+/* ---- Menus: <details> opening over the score ---- */
+.song-timeline .timeline-popover {
+  position: relative;
+  /* The More menu keeps the class the drawer had; the drawer's full-width
+     row does not come with it. */
+  flex: 0 0 auto;
+}
+.song-timeline .timeline-popover > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #34404c;
+  border-radius: 5px;
+  background: #1b232c;
+  color: var(--music-text);
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.timeline-popover > summary::-webkit-details-marker {
+  display: none;
+}
+.timeline-popover > summary::after {
+  content: '▾';
+  color: var(--music-muted);
+  font-size: 9px;
+}
+.timeline-popover[open] > summary {
+  background: #2a3743;
+}
+.timeline-draft > summary.has-changes {
+  border-color: #8a6a2c;
+  color: #ffe19a;
+}
+.timeline-popover-body {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  width: max-content;
+  max-width: min(560px, 80vw);
+  padding: 12px;
+  border: 1px solid #3d4f61;
+  border-radius: 8px;
+  background: #18232e;
+  box-shadow: 0 12px 32px #0009;
+  white-space: normal;
+}
+.timeline-view-menu .timeline-popover-body {
+  max-width: 420px;
+}
+.song-timeline .timeline-popover-body > .song-player-detail {
+  flex: 1 0 100%;
+}
+
+/* ---- 2 · Parts ---- */
+.timeline-studio-main {
+  position: relative;
+  display: grid;
+  /* --parts-width is dragged at the list's edge and remembered. */
+  grid-template-columns: var(--parts-width, 228px) minmax(0, 1fr);
+  min-height: 0;
+}
+.timeline-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 6px 10px;
+  border-right: 1px solid #293443;
+  background: #121a22;
+}
+.timeline-parts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 6px;
+}
+.timeline-parts-head strong {
+  color: var(--music-text);
+  font-size: 12px;
+}
+.song-timeline .timeline-parts-head .timeline-mode {
+  height: 24px;
+  padding: 0 9px;
+}
+.timeline-parts-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 6px;
+  color: var(--music-muted);
+  font-size: 11px;
+}
+.timeline-part-list {
+  display: grid;
+  gap: 2px;
+}
+.song-timeline .timeline-part-follow {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px dashed #34404c;
+  background: transparent;
+  color: var(--music-muted);
+  font-size: 11px;
+  text-align: left;
+}
+.song-timeline .timeline-part-follow.is-on {
+  border-style: solid;
+  border-color: #6eabce;
+  color: #cfe6f7;
+}
+.song-timeline .timeline-chip.timeline-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 3px;
+  align-items: center;
+  gap: 3px 6px;
+  padding: 5px 6px 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+}
+.song-timeline .timeline-chip.timeline-part:hover {
+  background: #17212b;
+}
+.song-timeline .timeline-chip.timeline-part.timeline-chip--active {
+  border-color: #3c6f8e;
+  background: #1a3040;
+}
+.song-timeline .timeline-chip--off .timeline-part-name {
+  opacity: 0.55;
+}
+.song-timeline .timeline-part .timeline-chip-main {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1px 7px;
+  align-items: center;
+  min-width: 0;
+}
+.timeline-part .timeline-chip-main > .timeline-swatch {
+  grid-row: 1 / 3;
+}
+.timeline-part-name {
+  overflow: hidden;
+  color: var(--music-text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timeline-part-sounding {
+  overflow: hidden;
+  color: var(--music-muted);
+  font:
+    10.5px/1.3 ui-monospace,
+    'SF Mono',
+    Menlo,
+    monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timeline-part-sounding.has-sound {
+  color: #9ef0cf;
+}
+.timeline-part-buttons {
+  display: inline-flex;
+  gap: 3px;
+}
+.song-timeline .timeline-part-buttons .timeline-solo {
+  width: 21px;
+  min-width: 0;
+  height: 21px;
+  padding: 0;
+  font-size: 10px;
+}
+/* The level runs the width of the row, under the name. */
+.song-timeline .timeline-part > .timeline-meter {
+  grid-column: 1 / -1;
+  width: auto;
+  height: 3px;
+  background: transparent;
+}
+.song-timeline .timeline-parts > button:not(.timeline-part-follow) {
+  align-self: flex-start;
+  margin: 6px 4px 0;
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+/* ---- 3 · Tool bar ---- */
+.timeline-work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.timeline-tool-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #293443;
+  background: #141c25;
+  white-space: nowrap;
+}
+.timeline-tool-group,
+.timeline-keys-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.timeline-keys-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.timeline-keys-label {
+  color: var(--music-muted);
+  font-size: 11px;
+}
+.timeline-keys-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.song-timeline .timeline-keys-range button {
+  width: 24px;
+  padding: 0;
+}
+.timeline-keys-range output {
+  min-width: 52px;
+  color: var(--music-text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.song-timeline .timeline-keys-status {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+.song-timeline .timeline-keys-input :is(.timeline-input-modes, .timeline-keys-range) {
+  flex-shrink: 0;
+}
+.song-timeline .timeline-tool-bar select {
+  max-width: 76px;
+}
+.song-timeline .timeline-tool-bar .timeline-mix-input {
+  width: 52px;
+}
+/* A laptop window: the edit group's labels give their room to the keys'
+   status, which says when a take is armed or recording. The controls keep
+   their names for assistive technology. */
+@media (max-width: 1400px) {
+  .song-timeline .timeline-tool-group > .interpolation-toggle > span,
+  .song-timeline .timeline-keys-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.timeline-tool-bar .timeline-view-menu {
+  margin-left: auto;
+}
+
+/* ---- 4 and 5 · Edit bar and score ---- */
+.song-timeline.song-timeline--ready .timeline-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 6px;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 10px 8px;
+}
+.song-timeline.song-timeline--ready .timeline-body > :not(.timeline-frame) {
+  flex-shrink: 0;
+}
+.song-timeline.song-timeline--ready .timeline-frame {
+  flex: 1 1 0;
+  /* Low enough that the whole score, horizontal scrollbar included, fits on
+     a laptop with the panel open; below it the body scrolls. */
+  min-height: 160px;
+}
+.song-timeline.song-timeline--ready .timeline-scroll {
+  min-height: 0;
+  max-height: none;
+  resize: none;
+  /* The last row is often the automation lane. After a scroll macOS lays its
+     horizontal scrollbar over the bottom ~12px for a second, and a click
+     meant for a quiet volume point hit the scrollbar instead. */
+  padding-bottom: 14px;
+}
+.song-timeline .timeline-edit-bar {
+  /* Two rules for this bar disagreed, and the later let it wrap: with notes
+     selected, half of it fell onto a second line its fixed height hid. */
+  flex-wrap: nowrap;
+  margin-bottom: 0;
+}
+.timeline-edit-bar > .timeline-drag-readout:empty {
+  display: none;
+}
+.song-timeline .timeline-edit-bar > :is(.timeline-edit-actions, .timeline-edit-plan) {
+  flex-shrink: 0;
+}
+.song-timeline .timeline-edit-bar > :is(.timeline-edit-title, .song-player-detail) {
+  min-width: 0;
+}
+
+/* ---- 6 · Panel ---- */
+.timeline-panel {
+  display: grid;
+  border-top: 1px solid #34404c;
+  background: #121921;
+}
+.timeline-panel-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 10px;
+  overflow-x: auto;
+}
+.song-timeline .timeline-panel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--music-muted);
+  white-space: nowrap;
+}
+.song-timeline .timeline-panel-tab.is-on {
+  border-bottom-color: #6eabce;
+  color: var(--music-text);
+  font-weight: 600;
+}
+.timeline-tab-count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #2b3846;
+  color: #cfe0ef;
+  font-size: 10px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.song-timeline .timeline-panel-toggle {
+  align-self: center;
+  margin-left: auto;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+.timeline-panel-body {
+  height: 230px;
+  /* A dragged height is set inline; this keeps the score usable however
+     tall a tab was made in a bigger window. */
+  max-height: max(120px, calc(100vh - 500px));
+  overflow: auto;
+  border-top: 1px solid #293443;
+}
+.timeline-panel-page {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 10px 12px 14px;
+}
+.timeline-panel-page[hidden] {
+  display: none;
+}
+.timeline-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+.timeline-part-page-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timeline-part-controls,
+.timeline-arrange-loop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.song-timeline .timeline-panel-page .timeline-mixer {
+  margin: 0;
+}
+.song-timeline .timeline-panel-page .timeline-mixer-scroll {
+  max-height: none;
+}
+.song-timeline .timeline-panel-page.timeline-computer-input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.song-timeline .timeline-panel-page :is(.timeline-composition-checks, .timeline-phrases) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.timeline-panel-page h3 {
+  margin: 0;
+  color: var(--music-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.song-timeline .timeline-panel-page .timeline-selection-inspector {
+  margin: 0;
+}
+
+/* ---- One control height in the bars ---- */
+.song-timeline.song-timeline--ready
+  :is(.timeline-control-bar, .timeline-tool-bar)
+  :is(button, select, input[type='number'], input[type='text']):not(.timeline-position-button) {
+  box-sizing: border-box;
+  height: 28px;
+  padding-block: 0;
+}
+/* Segmented groups draw their own border around 26px buttons. */
+.song-timeline.song-timeline--ready
+  :is(.timeline-control-bar, .timeline-tool-bar)
+  :is(.timeline-modes, .timeline-input-modes)
+  > button {
+  height: 26px;
+}
+
+/* ---- The keyboard tab and its status line ---- */
+.song-timeline .timeline-input-mark {
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+.song-timeline .timeline-input-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 140px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.song-timeline .timeline-input-title > strong {
+  flex-shrink: 0;
+}
+.song-timeline .timeline-input-title > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+}
+.timeline-input-recover {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.song-timeline .timeline-input-recover button {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+/* One line while playing: a warning that wrapped it mid-take moved the
+   score down under the hands. Opening the help is the one time it grows. */
+.song-timeline .timeline-input-statusbar {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.song-timeline .timeline-input-statusbar:has(> .timeline-input-help[open]) {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+.timeline-input-help {
+  margin-left: auto;
+  color: #7e8d9d;
+  line-height: 1.4;
+}
+.timeline-input-help[open] {
+  flex-basis: 100%;
+  margin-left: 0;
+}
+.timeline-input-help summary {
+  color: #9fb3c8;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.timeline-input-help > div {
+  display: grid;
+  gap: 5px;
+  max-width: 640px;
+  padding: 6px 2px 2px;
+}
+.timeline-input-help p {
+  margin: 0;
+}
+.timeline-input-help strong {
+  color: #cbd6e1;
+}
+.timeline-edit-options-note {
+  flex: 1 0 100%;
+}
+
+/* ---- Drums tab ----
+ * The step grid is the music; the groove, swing and copy tools act on it.
+ * In the panel's height the tools came first and pushed the steps below the
+ * fold (at 1366×900 not one step was visible), so the grid goes straight
+ * under the title. `display: contents` keeps the fieldset's `disabled`,
+ * which still locks the steps while a groove preview is pending. */
+.timeline-panel .timeline-drum-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.timeline-panel .timeline-drum-grid > *,
+.timeline-panel .timeline-drum-writing-controls > * {
+  order: 2;
+}
+.timeline-panel .timeline-drum-grid > div:first-child {
+  order: 0;
+}
+.timeline-panel .timeline-drum-writing-controls {
+  display: contents;
+}
+.timeline-panel .timeline-drum-grid .timeline-drum-scroll {
+  order: 1;
+}
+
+/* ---- Keyboard shortcuts sheet (? or View › Keyboard shortcuts) ---- */
+.timeline-shortcuts {
+  /* The app's reset zeroes margins; auto is what centres a modal dialog. */
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 14px 18px;
+  border: 1px solid #3d4f61;
+  border-radius: 8px;
+  background: #18232e;
+  color: #cbd6e1;
+  box-shadow: 0 12px 32px #0009;
+}
+.timeline-shortcuts::backdrop {
+  background: #0008;
+}
+.timeline-shortcuts header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.timeline-shortcuts h3 {
+  margin: 14px 0 6px;
+  color: #9fb3c8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.timeline-shortcuts dl {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.timeline-shortcuts dl > div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+.timeline-shortcuts dd {
+  margin: 0;
+}
+.timeline-shortcuts kbd {
+  font-family: inherit;
+  white-space: pre;
+  color: #e6edf3;
+}
+
+/* ---- Sizes you drag ----
+ * The parts list's edge, the panel's top edge, the velocity lane's top edge
+ * and each automation lane's bottom edge. Each one saves on release and
+ * resets on double-click; View › Reset layout resets them all. None moves the
+ * score's top edge. */
+.timeline-parts-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--parts-width, 228px) - 3px);
+  z-index: 5;
+  width: 6px;
+  cursor: col-resize;
+}
+.timeline-panel-resize,
+.timeline-velocity-resize {
+  position: relative;
+  z-index: 5;
+  height: 6px;
+  margin: -3px 0;
+  cursor: row-resize;
+}
+:is(.timeline-parts-resize, .timeline-panel-resize, .timeline-velocity-resize):is(
+  :hover,
+  :focus-visible
+) {
+  background: #3c6f8e;
+  outline: none;
+}
+.timeline-lane-resize {
+  fill: transparent;
+  cursor: row-resize;
+}
+.timeline-lane-resize:hover {
+  fill: #3c6f8e80;
+}
+.timeline-parts-collapse {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Collapsed: colours, mute and solo, so the score gets the width. */
+.timeline-studio-main--parts-collapsed {
+  grid-template-columns: 58px minmax(0, 1fr);
+}
+.timeline-studio-main--parts-collapsed .timeline-parts {
+  padding-inline: 4px;
+}
+.timeline-studio-main--parts-collapsed
+  :is(
+    .timeline-parts-head strong,
+    .timeline-parts-head .timeline-modes,
+    .timeline-parts-option,
+    .timeline-part-follow,
+    .timeline-part-name,
+    .timeline-part-sounding,
+    .timeline-visibility,
+    .timeline-add-part
+  ) {
+  display: none;
+}
+.song-timeline .timeline-studio-main--parts-collapsed .timeline-chip.timeline-part {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  padding: 4px 2px;
+}
+.timeline-studio-main--parts-collapsed .timeline-part .timeline-chip-main {
+  grid-template-columns: 14px;
+  justify-content: center;
+}
+.timeline-studio-main--parts-collapsed .timeline-part .timeline-chip-main > .timeline-swatch {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- Predicted voice cuts ----
+ * The rest of a note after the engine cuts it is shaded and outlined, with a
+ * mark where it stops; selecting the note says why in the Selection tab. */
+.timeline-cut-rest {
+  fill: #0d141bcc;
+  stroke: #e0707080;
+  stroke-dasharray: 2 2;
+  stroke-width: 1;
+}
+.timeline-cut-mark {
+  stroke: #ff7a7a;
+  stroke-width: 2;
+}
+
+.timeline-cut-fixes ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timeline-cut-fixes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- A short window ---- */
+@media (max-height: 760px) {
+  .timeline-panel-body {
+    height: 180px;
+  }
+}

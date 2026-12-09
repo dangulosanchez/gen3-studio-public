@@ -1,0 +1,82 @@
+/* The Graphics field's picture grid: every sprite, clicked to try it on the map. */
+
+.sprite-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.sprite-browser__head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.sprite-browser__filter {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sprite-browser__current {
+  flex: 0 1 auto;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cells fit a standard 16x32 person at 1.5x; bigger rigs are drawn smaller
+   (see `fitted`) rather than stretching the row. Five rows, then it scrolls. */
+.sprite-browser__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+  grid-auto-rows: 52px;
+  gap: 2px;
+  max-height: calc(52px * 5 + 2px * 4 + 8px);
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.sprite-browser__cell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sprite-browser__cell:hover {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sprite-browser__cell[aria-pressed='true'] {
+  border-color: #54c98b;
+  background: rgba(84, 201, 139, 0.16);
+}
+
+.sprite-browser__cell:focus-visible {
+  outline: 2px solid rgba(84, 201, 139, 0.5);
+}
+
+.sprite-browser__cell img {
+  image-rendering: pixelated;
+}
+
+.sprite-browser__note {
+  grid-column: 1 / -1;
+  margin: 0.2rem 0;
+  color: var(--muted);
+  font-size: 0.62rem;
+}

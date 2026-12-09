@@ -1,0 +1,32 @@
+.sprite-studio-source-files {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.sprite-studio-source-files > div {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--green) 28%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--green) 7%, var(--panel));
+}
+
+.sprite-studio-source-files strong {
+  color: var(--ink);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sprite-studio-source-files code {
+  overflow-wrap: anywhere;
+  color: var(--green);
+  font-size: 0.72rem;
+}
+
+.sprite-studio-source-files span {
+  color: var(--muted);
+  font-size: 0.7rem;
+}

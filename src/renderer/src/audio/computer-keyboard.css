@@ -1,0 +1,199 @@
+.computer-keyboard-range {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 550px;
+  min-width: 0;
+}
+.computer-keyboard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.computer-keyboard-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.computer-keyboard-controls output {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.computer-range-strip {
+  width: 100%;
+  height: 48px;
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.computer-range-strip svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.computer-range-strip:focus-visible {
+  outline: 2px solid #49cda9;
+  outline-offset: 3px;
+}
+.computer-playing-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.computer-playing-keys button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 30px;
+  min-height: 54px;
+  padding: 5px;
+  background: #c5ced6;
+  color: #17242d;
+  border: 1px solid #788a98;
+  touch-action: none;
+}
+.computer-playing-keys button.is-black {
+  background: #25323e;
+  color: #e2e9ed;
+}
+.computer-playing-keys button.is-held {
+  background: #49cda9;
+  color: #102b24;
+}
+.computer-playing-keys kbd {
+  font-family: inherit;
+  font-weight: 700;
+}
+.computer-playing-keys small {
+  font-size: 10px;
+  color: inherit;
+}
+
+.timeline-computer-input--expanded .computer-keyboard-range {
+  flex-basis: 100%;
+}
+.timeline-input-body .timeline-key-map-toggle {
+  align-self: flex-start;
+}
+.computer-playing-keys {
+  gap: 16px;
+}
+.computer-key-bank {
+  display: grid;
+  gap: 5px;
+  max-width: 100%;
+}
+.computer-key-bank-keys {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+}
+.computer-key-bank-keys button {
+  flex-shrink: 0;
+}
+
+/* Overlapping keys restore the familiar piano silhouette. */
+.computer-key-bank-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px 2px 6px;
+}
+.computer-key-bank-keys {
+  position: relative;
+  display: block;
+  height: 144px;
+  overflow: visible;
+  padding: 0;
+}
+.computer-playing-keys button {
+  position: absolute;
+  top: 0;
+  height: 140px;
+  min-height: 0;
+  min-width: 0;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 2px;
+  border-radius: 0 0 5px 5px;
+  border: 1px solid #83929d;
+  background: linear-gradient(#f0f3f5, #d3dde4);
+  color: #263642;
+  box-shadow: 0 3px 0 #83929d;
+  z-index: 1;
+}
+.computer-playing-keys button.is-black {
+  height: 78px;
+  z-index: 2;
+  background: linear-gradient(#303b46, #17212a);
+  color: #eef3f6;
+  border-color: #101922;
+  box-shadow: 0 3px 0 #0a1118;
+}
+.computer-playing-keys button.is-scale {
+  box-shadow:
+    inset 0 -4px #25826a,
+    0 3px 0 #83929d;
+}
+.computer-playing-keys button.is-root {
+  box-shadow:
+    inset 0 -5px #b67b19,
+    0 3px 0 #83929d;
+}
+.computer-playing-keys button.is-outside-scale {
+  color: #697781;
+}
+.computer-playing-keys button.is-black.is-outside-scale {
+  color: #a0aab2;
+}
+.computer-playing-keys button.is-held {
+  background: #49cda9;
+  color: #102b24;
+}
+.computer-playing-keys button:focus-visible {
+  outline: 2px solid #69a9ff;
+  outline-offset: 2px;
+  z-index: 3;
+}
+.computer-scale-degree {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #226e5b;
+  color: #fff;
+}
+.is-root .computer-scale-degree {
+  background: #926016;
+}
+.computer-scale-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.computer-scale-controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.computer-scale-notes {
+  color: #bce6d8;
+  font-weight: 600;
+}
+.timeline-input-midi {
+  display: inline-flex;
+  align-items: center;
+  max-width: 260px;
+  overflow: hidden;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(110, 168, 254, 0.12);
+  color: #9fc5ff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

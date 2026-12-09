@@ -1,0 +1,37 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
+  "include": [
+    "electron.vite.config.*",
+    "vitest.config.ts",
+    "src/main/**/*",
+    "src/preload/**/*",
+    "packages/**/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "types": ["electron-vite/node"],
+    "baseUrl": ".",
+    "paths": {
+      "@gen3/expansion": [
+        "packages/expansion/src/index.ts"
+      ],
+      "@gen3/contracts": ["packages/contracts/src/index.ts"],
+      "@gen3/editor-catalog": ["packages/editor-catalog/src/index.ts"],
+      "@gen3/editor-core": ["packages/editor-core/src/index.ts"],
+      "@gen3/gba-graphics": ["packages/gba-graphics/src/index.ts"],
+      "@gen3/gba-graphics/*": ["packages/gba-graphics/src/*"],
+      "@gen3/ipc-channels": ["packages/contracts/src/ipc-channels.ts"],
+      "@gen3/operations": ["packages/operations/src/index.ts"],
+      "@gen3/rom-alloc": ["packages/rom-alloc/src/index.ts"],
+      "@gen3/rom-audio": ["packages/rom-audio/src/index.ts"],
+      "@gen3/rom-core": ["packages/rom-core/src/index.ts"],
+      "@gen3/rom-maps": ["packages/rom-maps/src/index.ts"],
+      "@gen3/rom-profiles": ["packages/rom-profiles/src/index.ts"],
+      "@gen3/rom-scripts": ["packages/rom-scripts/src/index.ts"],
+      "@gen3/rom-text": ["packages/rom-text/src/index.ts"],
+      "@gen3/rom-tables": ["packages/rom-tables/src/index.ts"],
+      "@gen3/rom-tables/*": ["packages/rom-tables/src/*"],
+      "@gen3/rom-title": ["packages/rom-title/src/index.ts"]
+    }
+  }
+}
